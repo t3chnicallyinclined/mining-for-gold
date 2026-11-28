@@ -51,5 +51,3 @@ Fork it. Change the questions for your trade. Add your own example pages. If you
 ## Licence
 
 Free to use, share and adapt, including for commercial use, as long as you give credit: [Creative Commons Attribution 4.0](LICENSE).
-
-Made by [Tristech](https://tristech.io), a Brooklyn, New York firm providing IT support, automation and AI to small businesses.
