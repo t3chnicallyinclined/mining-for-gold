@@ -4,6 +4,8 @@ For people building something real with an AI coding agent who are not programme
 
 ![What you are building, floor by floor](layers.svg)
 
+**Prefer to click through it?** The interactive version is at [tristech.io/guides/builders-cheat-sheet](https://tristech.io/guides/builders-cheat-sheet/): tap a floor, tick the words you know, drill the rest.
+
 Think of it as a building. You start at the ground and add a floor when you feel the lack of it. Nobody needs all seven on day one.
 
 It is a reference, not a read. Skim it, then tell your assistant: "Teach me the words on this page I don't know, five at a time, with an example from my project."

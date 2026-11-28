@@ -36,6 +36,7 @@ AI gives back what you put in. Gold in, gold out. Most of the skill is not in th
 - [Mining for gold](https://tristech.io/guides/mining-for-gold/): the method, for business owners
 - [The cliff notes (PDF)](https://tristech.io/guides/mining-for-gold.pdf): ten pages
 - [Building with AI when you're not a programmer](https://tristech.io/guides/building-with-ai/): for founders and builders
+- [The builder's cheat sheet](https://tristech.io/guides/builders-cheat-sheet/): interactive, floor by floor
 
 ## Make it yours
 
