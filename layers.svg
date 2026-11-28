@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" width="960" height="760" role="img" aria-labelledby="t d"><title id="t">What you are building, floor by floor</title><desc id="d">A building with seven floors, from a server at the bottom to backups at the top, and a workshop beside it where changes are made.</desc>
+<rect width="960" height="760" fill="#0b1220"/>
+<text x="40" y="46" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="800" fill="#eef2f8">What you are building, floor by floor</text>
+<text x="40" y="72" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" fill="#a9b6cc">Start at the ground. Add a floor when you feel the lack of it.</text>
+<rect x="40" y="96" width="650" height="78" rx="10" fill="#131c2e" stroke="#2a3a58"/>
+<rect x="40" y="96" width="6" height="78" rx="3" fill="#f2c14e"/>
+<text x="74" y="143" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="800" fill="#f2c14e" text-anchor="middle">6</text>
+<text x="106" y="124" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#eef2f8">Insurance<tspan font-weight="400" fill="#a9b6cc">   Backups</tspan></text>
+<text x="106" y="145" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">Copies kept off the server, and proof that they restore.</text>
+<text x="106" y="164" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f2c14e">rclone  ·  object storage</text>
+<rect x="40" y="182" width="650" height="78" rx="10" fill="#131c2e" stroke="#2a3a58"/>
+<rect x="40" y="182" width="6" height="78" rx="3" fill="#f2c14e"/>
+<text x="74" y="229" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="800" fill="#f2c14e" text-anchor="middle">5</text>
+<text x="106" y="210" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#eef2f8">Alarm and cameras<tspan font-weight="400" fill="#a9b6cc">   Monitoring</tspan></text>
+<text x="106" y="231" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">Know it broke before a customer tells you.</text>
+<text x="106" y="250" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f2c14e">Prometheus  ·  Grafana  ·  Loki  ·  Bugsink</text>
+<rect x="40" y="268" width="650" height="78" rx="10" fill="#131c2e" stroke="#2a3a58"/>
+<rect x="40" y="268" width="6" height="78" rx="3" fill="#f2c14e"/>
+<text x="74" y="315" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="800" fill="#f2c14e" text-anchor="middle">4</text>
+<text x="106" y="296" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#eef2f8">The lock<tspan font-weight="400" fill="#a9b6cc">   Sign-in</tspan></text>
+<text x="106" y="317" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">Who is allowed in. You never store passwords yourself.</text>
+<text x="106" y="336" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f2c14e">Keycloak  ·  single sign-on  ·  social logins</text>
+<rect x="40" y="354" width="650" height="78" rx="10" fill="#131c2e" stroke="#2a3a58"/>
+<rect x="40" y="354" width="6" height="78" rx="3" fill="#f2c14e"/>
+<text x="74" y="401" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="800" fill="#f2c14e" text-anchor="middle">3</text>
+<text x="106" y="382" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#eef2f8">The rooms<tspan font-weight="400" fill="#a9b6cc">   Your app and its data</tspan></text>
+<text x="106" y="403" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">The thing you are actually building.</text>
+<text x="106" y="422" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f2c14e">Rust  ·  axum  ·  SQLite  ·  SurrealDB</text>
+<rect x="40" y="440" width="650" height="78" rx="10" fill="#131c2e" stroke="#2a3a58"/>
+<rect x="40" y="440" width="6" height="78" rx="3" fill="#f2c14e"/>
+<text x="74" y="487" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="800" fill="#f2c14e" text-anchor="middle">2</text>
+<text x="106" y="468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#eef2f8">The frame<tspan font-weight="400" fill="#a9b6cc">   Containers</tspan></text>
+<text x="106" y="489" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">Packs your app up and keeps it running.</text>
+<text x="106" y="508" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f2c14e">Docker  ·  MicroK8s</text>
+<rect x="40" y="526" width="650" height="78" rx="10" fill="#131c2e" stroke="#2a3a58"/>
+<rect x="40" y="526" width="6" height="78" rx="3" fill="#f2c14e"/>
+<text x="74" y="573" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="800" fill="#f2c14e" text-anchor="middle">1</text>
+<text x="106" y="554" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#eef2f8">The front door<tspan font-weight="400" fill="#a9b6cc">   Address and padlock</tspan></text>
+<text x="106" y="575" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">A name, a certificate, and a door that routes visitors.</text>
+<text x="106" y="594" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f2c14e">DNS  ·  Let's Encrypt  ·  reverse proxy</text>
+<rect x="40" y="612" width="650" height="78" rx="10" fill="#131c2e" stroke="#2a3a58"/>
+<rect x="40" y="612" width="6" height="78" rx="3" fill="#f2c14e"/>
+<text x="74" y="659" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="26" font-weight="800" fill="#f2c14e" text-anchor="middle">0</text>
+<text x="106" y="640" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#eef2f8">The ground<tspan font-weight="400" fill="#a9b6cc">   A server</tspan></text>
+<text x="106" y="661" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">A computer that is always on, and locked down.</text>
+<text x="106" y="680" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#f2c14e">Linux  ·  SSH  ·  firewall</text>
+<rect x="706" y="96" width="214" height="594" rx="10" fill="none" stroke="#f2c14e" stroke-dasharray="6 5"/>
+<text x="724" y="130" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="18" font-weight="700" fill="#eef2f8">The workshop</text>
+<text x="724" y="152" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#a9b6cc">How changes get in.</text>
+<text x="724" y="170" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#a9b6cc">It serves every floor.</text>
+<circle cx="730" cy="209" r="4" fill="#f2c14e"/>
+<text x="744" y="214" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">git: your undo button</text>
+<circle cx="730" cy="243" r="4" fill="#f2c14e"/>
+<text x="744" y="248" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">GitHub: the shared copy</text>
+<circle cx="730" cy="277" r="4" fill="#f2c14e"/>
+<text x="744" y="282" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">Checks on every push</text>
+<circle cx="730" cy="311" r="4" fill="#f2c14e"/>
+<text x="744" y="316" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">Your agent</text>
+<circle cx="730" cy="345" r="4" fill="#f2c14e"/>
+<text x="744" y="350" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">Its expert pages</text>
+<circle cx="730" cy="379" r="4" fill="#f2c14e"/>
+<text x="744" y="384" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="14" fill="#eef2f8">Secrets kept out of code</text>
+<text x="40" y="738" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="13" fill="#a9b6cc">Mining for gold: the builder's cheat sheet  ·  tristech.io</text>
+</svg>
