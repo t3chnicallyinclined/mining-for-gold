@@ -11,8 +11,14 @@ Think of it as a building. You start at the ground and add a floor when you feel
 It is a reference, not a read. Skim it, then tell your assistant: "Teach me the words on this page I don't know, five at a time, with an example from my project."
 
 **Ready-made expert pages** (paste one into your coding agent before it starts that floor):
-- [Login expert](experts/login-expert.md): sign-in, single sign-on and social logins, done properly
-- [Monitoring expert](experts/monitoring-expert.md): alerts that reach a person, dashboards, crash reports
+- Floor 0: [Server expert](experts/server-expert.md): a server set up and locked down without locking yourself out
+- Floor 1: [Front door expert](experts/front-door-expert.md): your domain, certificates that renew themselves, and web routing
+- Floor 2: [Deploy expert](experts/deploy-expert.md): packaging your app and releasing new versions with a tested way back
+- Floor 3: [App and data expert](experts/app-and-data-expert.md): a small Rust service and its database, built so AI-written code stays correct
+- Floor 4: [Login expert](experts/login-expert.md): sign-in, single sign-on and social logins, done properly
+- Floor 5: [Monitoring expert](experts/monitoring-expert.md): alerts that reach a person, dashboards, crash reports
+- Floor 6: [Backup expert](experts/backup-expert.md): copies off the server, encrypted, with a restore that has been done
+- The workshop: [Workshop expert](experts/workshop-expert.md): git, checks on every push, secrets, and how to run your agent
 
 ## Floor 0. The ground: a server
 
@@ -159,7 +165,7 @@ An expert is a page of instructions for one floor, or one room on it. Ours all h
 
 One rule does more than any other: every claim is tagged **proven** (here is the file or the output), **assumed**, or **unknown**. "Unknown" is always allowed. A confident guess is not.
 
-A blank page is in [templates/expert-template.md](templates/expert-template.md). The two in [experts/](experts/) are worked examples.
+A blank page is in [templates/expert-template.md](templates/expert-template.md). The eight in [experts/](experts/) are worked examples, one per floor.
 
 ## Five habits
 

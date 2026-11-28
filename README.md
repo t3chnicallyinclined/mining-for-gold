@@ -19,7 +19,7 @@ You don't install anything. You copy one page into your AI assistant and answer 
 | [START-HERE.md](START-HERE.md) | The instructions your AI follows, for business owners |
 | [BUILDERS-START-HERE.md](BUILDERS-START-HERE.md) | The same idea for people building with a coding agent |
 | [CHEATSHEET.md](CHEATSHEET.md) | The builder's cheat sheet: what you are building floor by floor, the words, and the open-source parts we use |
-| [experts/](experts/) | Ready-made expert pages to paste into a coding agent: login (Keycloak, single sign-on, social logins) and monitoring |
+| [experts/](experts/) | Eight ready-made expert pages to paste into a coding agent, one per floor: server, front door, deploy, app and data, login, monitoring, backups, and the workshop (git, checks, your agent) |
 | [PROMPTS.md](PROMPTS.md) | Things to say at the start, during, when checking, and at the end |
 | [TIPS.md](TIPS.md) | What AI is, what never to paste in, how to keep what you learn |
 | [templates/expert-template.md](templates/expert-template.md) | A blank expert page |
