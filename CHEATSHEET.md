@@ -2,131 +2,29 @@
 
 For people building something real with an AI coding agent who are not programmers, and for founders just getting started. The agent can write the code. Your job is to know what the parts are called, what they do and how they connect. This page is the vocabulary and the parts list we wish we had been handed.
 
-![What you are building, floor by floor](layers.svg)
+![Three stages, eight layers](layers.svg)
 
-**Prefer to click through it?** The interactive version is at [tristech.io/guides/builders-cheat-sheet](https://tristech.io/guides/builders-cheat-sheet/): tap a floor, tick the words you know, drill the rest.
+**Prefer to click through it?** The interactive version is at [tristech.io/guides/builders-cheat-sheet](https://tristech.io/guides/builders-cheat-sheet/).
 
-Think of it as a building. You start at the ground and add a floor when you feel the lack of it. Nobody needs all seven on day one.
+A project goes through three stages: you build it on your own computer, you put it online, and then you run it for real. Each stage adds a few layers. You add a layer when you need it, not before.
 
 It is a reference, not a read. Skim it, then tell your assistant: "Teach me the words on this page I don't know, five at a time, with an example from my project."
 
-**Ready-made expert pages** (paste one into your coding agent before it starts that floor):
-- Floor 0: [Server expert](experts/server-expert.md): a server set up and locked down without locking yourself out
-- Floor 1: [Front door expert](experts/front-door-expert.md): your domain, certificates that renew themselves, and web routing
-- Floor 2: [Deploy expert](experts/deploy-expert.md): packaging your app and releasing new versions with a tested way back
-- Floor 3: [App and data expert](experts/app-and-data-expert.md): a small Rust service and its database, built so AI-written code stays correct
-- Floor 4: [Login expert](experts/login-expert.md): sign-in, single sign-on and social logins, done properly
-- Floor 5: [Monitoring expert](experts/monitoring-expert.md): alerts that reach a person, dashboards, crash reports
-- Floor 6: [Backup expert](experts/backup-expert.md): copies off the server, encrypted, with a restore that has been done
-- The workshop: [Workshop expert](experts/workshop-expert.md): git, checks on every push, secrets, and how to run your agent
+**Ready-made expert pages** (paste one into your coding agent before it starts that layer):
+- Your workshop: [Workshop expert](experts/workshop-expert.md): git, checks on every push, secrets, and how to run your agent
+- Your app and its data: [App and data expert](experts/app-and-data-expert.md): a small Rust service and its database, built so AI-written code stays correct
+- A server: [Server expert](experts/server-expert.md): a server set up and locked down without locking yourself out
+- The front door: [Front door expert](experts/front-door-expert.md): your domain, certificates that renew themselves, and web routing
+- Packaging and releases: [Deploy expert](experts/deploy-expert.md): packaging your app and releasing new versions with a tested way back
+- Sign-in: [Login expert](experts/login-expert.md): sign-in, single sign-on and social logins, done properly
+- Monitoring: [Monitoring expert](experts/monitoring-expert.md): alerts that reach a person, dashboards, crash reports
+- Backups: [Backup expert](experts/backup-expert.md): copies off the server, encrypted, with a restore that has been done
 
-## Floor 0. The ground: a server
+## Stage 1. Build it
 
-A computer that is always on. Rent one from a cloud company, or use a small box at home for testing.
+It runs on your own computer. Nobody else can reach it yet.
 
-| Word | Plain meaning |
-|---|---|
-| server | A computer that runs your program all day for other people |
-| SSH | Logging in to that computer's terminal with a key instead of a password |
-| port / firewall | The doors on a server / the rule for which doors are open |
-| least privilege | Each key and each program can do only what its job needs |
-
-Parts: Linux. For a test machine at home, [Proxmox](https://www.proxmox.com) turns one cheap box into many small computers.
-
-## Floor 1. The front door: address and padlock
-
-| Word | Plain meaning |
-|---|---|
-| DNS record | Maps your name (yoursite.com) to your server |
-| TLS certificate | The padlock: proves the site is yours and encrypts traffic |
-| reverse proxy / ingress | The front door that sends each visitor to the right program |
-| CDN | A network that sits in front of your server and speeds it up |
-| rate limit | A cap on how often one caller can ask |
-
-Parts: [cert-manager](https://cert-manager.io) with [Let's Encrypt](https://letsencrypt.org) gives you free certificates that renew themselves.
-
-## Floor 2. The frame: containers
-
-| Word | Plain meaning |
-|---|---|
-| build | Turn code into a program that runs |
-| image / container | The program packed with everything it needs / that package running |
-| deploy | Put a new version where real people use it |
-| rollback | Go back to the previous version |
-| environment | A separate copy: "dev" to play in, "prod" is the real one |
-| environment variable | A setting handed to the program when it starts |
-| health check | An address that answers "I'm alive" |
-| Kubernetes, pod | A system that keeps containers running / one running unit in it |
-
-Parts: [Docker](https://www.docker.com) packs the program. [MicroK8s](https://microk8s.io) keeps it running on a single server. One server is plenty to start.
-
-## Floor 3. The rooms: your app and its data
-
-This is the part that is yours. Everything else exists to keep it standing.
-
-| Word | Plain meaning |
-|---|---|
-| API | The list of things your program can be asked to do |
-| database | Where your program remembers things |
-| source of truth | The one place that wins when two copies disagree |
-| migration | A controlled change to the shape of your data |
-| untrusted input | Anything a stranger can send you. Assume it is hostile |
-| secret | A key or password. Never in code, never pasted into a chat |
-
-Parts: [Rust](https://www.rust-lang.org) with [axum](https://github.com/tokio-rs/axum) for the program. [SQLite](https://sqlite.org) is a database in one file and is enough to begin; [SurrealDB](https://surrealdb.com) when you outgrow it. [lettre](https://github.com/lettre/lettre) sends email, and [Stalwart](https://stalw.art) is a mail server you can run yourself.
-
-### Why we build in Rust
-
-We are not Rust purists. We use it because it suits code an AI writes.
-
-- **The compiler is a strict reviewer that never gets tired.** Whole classes of bugs, memory errors above all, do not compile.
-- **Its error messages say what is wrong and usually how to fix it.** An agent reads the message, fixes the line and tries again without you.
-- **One program, one file.** Nothing extra to install on the server, a tiny container, little to attack.
-
-The cost is slower builds and a harder language. With an agent doing the typing, that trade got much better. For a quick script or a web front end, use what fits.
-
-## Floor 4. The lock: sign-in
-
-Do not build your own login. Passwords are the easiest thing to get wrong and the most expensive.
-
-| Word | Plain meaning |
-|---|---|
-| identity provider | The service that checks who someone is |
-| SSO (single sign-on) | One sign-in that works across all your apps |
-| OIDC | The standard way an app asks a login service "who is this?" |
-| social login | "Continue with Google" and the like |
-| token | A signed pass the login service hands your app. It expires |
-| redirect address | Where the user is sent back after signing in. Must match exactly |
-
-Parts: [Keycloak](https://www.keycloak.org). Give your agent the [login expert](experts/login-expert.md) first.
-
-## Floor 5. Alarm and cameras: monitoring
-
-Without this floor, your customers are your monitoring.
-
-| Word | Plain meaning |
-|---|---|
-| metric | A number measured over time: requests, errors, how full the disk is |
-| log | The program's diary, line by line |
-| alert | A message to a person when a number crosses a line |
-| dashboard | One screen that answers "is it healthy right now?" |
-| crash report | What broke, for which user, and where in the code |
-| retention | How long you keep it before it is deleted |
-
-Parts: [Prometheus](https://prometheus.io) collects the numbers and raises alerts. [Grafana](https://grafana.com) draws dashboards, and its Loki keeps logs. (The ELK stack, Elasticsearch with Logstash and Kibana, is the older and heavier way to do logs. You will meet it in bigger companies.) [Bugsink](https://www.bugsink.com) collects crash reports. Give your agent the [monitoring expert](experts/monitoring-expert.md) first.
-
-## Floor 6. Insurance: backups
-
-| Word | Plain meaning |
-|---|---|
-| backup | A copy kept somewhere else |
-| restore drill | Proving the copy works by restoring it. A backup you never restored is a hope |
-| object storage | Cheap storage for files and backups |
-| rotation | Replacing a key, on a schedule or after a leak |
-
-Parts: [rclone](https://rclone.org) copies to object storage on a schedule.
-
-## The workshop: how changes get in
+### Your workshop
 
 | Word | Plain meaning |
 |---|---|
@@ -152,9 +50,148 @@ Parts: [GitHub Actions](https://github.com/features/actions) runs your checks. [
 
 Before you install any part on this page, have your agent verify its repository. The wording is in [BUILDERS-START-HERE.md](BUILDERS-START-HERE.md).
 
+### Your app and its data
+
+This is the part that is yours. Everything else exists to keep it standing.
+
+| Word | Plain meaning |
+|---|---|
+| API | The list of things your program can be asked to do |
+| database | Where your program remembers things |
+| source of truth | The one place that wins when two copies disagree |
+| migration | A controlled change to the shape of your data |
+| untrusted input | Anything a stranger can send you. Assume it is hostile |
+| secret | A key or password. Never in code, never pasted into a chat |
+
+Parts: [Rust](https://www.rust-lang.org) with [axum](https://github.com/tokio-rs/axum) for the program. [SQLite](https://sqlite.org) is a database in one file and is enough to begin; [SurrealDB](https://surrealdb.com) when you outgrow it. [lettre](https://github.com/lettre/lettre) sends email, and [Stalwart](https://stalw.art) is a mail server you can run yourself.
+
+#### Why we build in Rust
+
+We are not Rust purists. We use it because it suits code an AI writes.
+
+- **The compiler is a strict reviewer that never gets tired.** Whole classes of bugs, memory errors above all, do not compile.
+- **Its error messages say what is wrong and usually how to fix it.** An agent reads the message, fixes the line and tries again without you.
+- **One program, one file.** Nothing extra to install on the server, a tiny container, little to attack.
+
+The cost is slower builds and a harder language. With an agent doing the typing, that trade got much better. For a quick script or a web front end, use what fits.
+
+## Stage 2. Put it online
+
+Strangers can reach it by name.
+
+### A server
+
+A computer that is always on. Rent one from a cloud company, or use a small box at home for testing.
+
+| Word | Plain meaning |
+|---|---|
+| server | A computer that runs your program all day for other people |
+| SSH | Logging in to that computer's terminal with a key instead of a password |
+| port / firewall | The doors on a server / the rule for which doors are open |
+| least privilege | Each key and each program can do only what its job needs |
+
+Parts: Linux. For a test machine at home, [Proxmox](https://www.proxmox.com) turns one cheap box into many small computers.
+
+### The front door
+
+| Word | Plain meaning |
+|---|---|
+| DNS record | Maps your name (yoursite.com) to your server |
+| TLS certificate | The padlock: proves the site is yours and encrypts traffic |
+| reverse proxy / ingress | The front door that sends each visitor to the right program |
+| CDN | A network that sits in front of your server and speeds it up |
+| rate limit | A cap on how often one caller can ask |
+
+Parts: [cert-manager](https://cert-manager.io) with [Let's Encrypt](https://letsencrypt.org) gives you free certificates that renew themselves.
+
+### Packaging and releases
+
+| Word | Plain meaning |
+|---|---|
+| build | Turn code into a program that runs |
+| image / container | The program packed with everything it needs / that package running |
+| deploy | Put a new version where real people use it |
+| rollback | Go back to the previous version |
+| environment | A separate copy: "dev" to play in, "prod" is the real one |
+| environment variable | A setting handed to the program when it starts |
+| health check | An address that answers "I'm alive" |
+| Kubernetes, pod | A system that keeps containers running / one running unit in it |
+
+Parts: [Docker](https://www.docker.com) packs the program. [MicroK8s](https://microk8s.io) keeps it running on a single server. One server is plenty to start.
+
+## Stage 3. Run it for real
+
+People depend on it.
+
+### Sign-in
+
+Do not build your own login. Passwords are the easiest thing to get wrong and the most expensive.
+
+| Word | Plain meaning |
+|---|---|
+| identity provider | The service that checks who someone is |
+| SSO (single sign-on) | One sign-in that works across all your apps |
+| OIDC | The standard way an app asks a login service "who is this?" |
+| social login | "Continue with Google" and the like |
+| token | A signed pass the login service hands your app. It expires |
+| redirect address | Where the user is sent back after signing in. Must match exactly |
+
+Parts: [Keycloak](https://www.keycloak.org). Give your agent the [login expert](experts/login-expert.md) first.
+
+### Monitoring
+
+Without this layer, your customers are your monitoring.
+
+| Word | Plain meaning |
+|---|---|
+| metric | A number measured over time: requests, errors, how full the disk is |
+| log | The program's diary, line by line |
+| alert | A message to a person when a number crosses a line |
+| dashboard | One screen that answers "is it healthy right now?" |
+| crash report | What broke, for which user, and where in the code |
+| retention | How long you keep it before it is deleted |
+
+Parts: [Prometheus](https://prometheus.io) collects the numbers and raises alerts. [Grafana](https://grafana.com) draws dashboards, and its Loki keeps logs. (The ELK stack, Elasticsearch with Logstash and Kibana, is the older and heavier way to do logs. You will meet it in bigger companies.) [Bugsink](https://www.bugsink.com) collects crash reports. Give your agent the [monitoring expert](experts/monitoring-expert.md) first.
+
+### Backups
+
+| Word | Plain meaning |
+|---|---|
+| backup | A copy kept somewhere else |
+| restore drill | Proving the copy works by restoring it. A backup you never restored is a hope |
+| object storage | Cheap storage for files and backups |
+| rotation | Replacing a key, on a schedule or after a leak |
+
+Parts: [rclone](https://rclone.org) copies to object storage on a schedule.
+
+## Trade gold: don't start from zero
+
+Someone has probably mined this already. An expert file is another person's research and hard lessons, written down so an agent can use them. Picking one up is trading gold: they did the digging, and you start from where they finished. So before you start on anything, ask whether it exists:
+
+> Before we start: are there open-source skills, expert agent files or MCP servers for this kind of work? List the best three with links, who maintains each and when it was last updated. Don't install anything yet.
+
+**MCP servers, in plain words.** An MCP server is a plug. It gives your agent a tool it doesn't have on its own: your database, a browser, your calendar, your design files. You add it once in your agent's settings, usually as a short command or a web address, and from then on the agent can use it. MCP is an open standard, so the same plug works across many assistants. See [modelcontextprotocol.io](https://modelcontextprotocol.io).
+
+What we've learned using them:
+
+- **Say it out loud.** An agent doesn't always reach for a tool it has. Tell it: "Use the database tool to check. Don't guess."
+- **Ask what's connected.** At the start of a session, ask which tools it has and what each one can do.
+- **Read an expert file before you use it.** It is plain text, and your agent will follow whatever it says.
+- **Treat an MCP server like any program.** It runs with your access. Check who made it and give it only what the job needs.
+- **Keep the list short.** Every connected tool takes up room in what the agent can keep in mind. Connect what the job needs and switch off the rest.
+- **Use more than one expert.** One per layer, each with its own page, tends to work better than one agent that is supposed to know everything.
+
+Two more prompts:
+
+> Read this expert file and tell me in plain words what it would have you do. Flag anything that asks for access, secrets, or to run commands.
+
+> Which MCP servers and tools do you have connected right now, and what can each one do? Use them for this task where they fit, and tell me each time you do.
+
+The eight pages in [experts/](experts/) are ours to trade: free to take and change.
+
 ## How we write an expert
 
-An expert is a page of instructions for one floor, or one room on it. Ours all have the same parts:
+An expert is a page of instructions for one layer, or one part of it. Ours all have the same parts:
 
 1. **One line on what it owns**, and what it hands to another expert.
 2. **Read first:** the two or three documents it must open before it touches anything.
@@ -165,7 +202,7 @@ An expert is a page of instructions for one floor, or one room on it. Ours all h
 
 One rule does more than any other: every claim is tagged **proven** (here is the file or the output), **assumed**, or **unknown**. "Unknown" is always allowed. A confident guess is not.
 
-A blank page is in [templates/expert-template.md](templates/expert-template.md). The eight in [experts/](experts/) are worked examples, one per floor.
+A blank page is in [templates/expert-template.md](templates/expert-template.md). The eight in [experts/](experts/) are worked examples, one per layer.
 
 ## Five habits
 
@@ -179,4 +216,4 @@ A blank page is in [templates/expert-template.md](templates/expert-template.md).
 
 Paste it into your assistant and say:
 
-> Read this cheat sheet. Ask me what I'm building, then tell me which floors I need first, which five words matter most, and what I can ignore for now.
+> Read this cheat sheet. Ask me what I'm building, then tell me which stage I'm in and which layers I need first, which five words matter most, and what I can ignore for now.

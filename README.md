@@ -18,8 +18,8 @@ You don't install anything. You copy one page into your AI assistant and answer 
 |---|---|
 | [START-HERE.md](START-HERE.md) | The instructions your AI follows, for business owners |
 | [BUILDERS-START-HERE.md](BUILDERS-START-HERE.md) | The same idea for people building with a coding agent |
-| [CHEATSHEET.md](CHEATSHEET.md) | The builder's cheat sheet: what you are building floor by floor, the words, and the open-source parts we use |
-| [experts/](experts/) | Eight ready-made expert pages to paste into a coding agent, one per floor: server, front door, deploy, app and data, login, monitoring, backups, and the workshop (git, checks, your agent) |
+| [CHEATSHEET.md](CHEATSHEET.md) | The builder's cheat sheet: three stages, eight layers, the words, the open-source parts we use, and how to reuse other people's experts and MCP servers |
+| [experts/](experts/) | Eight ready-made expert pages to paste into a coding agent, one per layer: server, front door, deploy, app and data, login, monitoring, backups, and the workshop (git, checks, your agent) |
 | [PROMPTS.md](PROMPTS.md) | Things to say at the start, during, when checking, and at the end |
 | [TIPS.md](TIPS.md) | What AI is, what never to paste in, how to keep what you learn |
 | [templates/expert-template.md](templates/expert-template.md) | A blank expert page |
@@ -36,7 +36,7 @@ AI gives back what you put in. Gold in, gold out. Most of the skill is not in th
 - [Mining for gold](https://tristech.io/guides/mining-for-gold/): the method, for business owners
 - [The cliff notes (PDF)](https://tristech.io/guides/mining-for-gold.pdf): ten pages
 - [Building with AI when you're not a programmer](https://tristech.io/guides/building-with-ai/): for founders and builders
-- [The builder's cheat sheet](https://tristech.io/guides/builders-cheat-sheet/): interactive, floor by floor
+- [The builder's cheat sheet](https://tristech.io/guides/builders-cheat-sheet/): interactive, layer by layer
 
 ## Make it yours
 
