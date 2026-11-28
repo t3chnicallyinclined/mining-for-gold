@@ -6,7 +6,7 @@ You don't install anything. You copy one page into your AI assistant and answer 
 
 ## How to start
 
-**If you run a business:** open [START-HERE.md](START-HERE.md), copy the text below the line, and paste it into any AI assistant as your first message. It tells you what is about to happen, asks what you want help with, offers a quick primer on the field, does the job with you, shows you how to check it, and finishes by writing an expert page you can reuse. Five steps, and you can say "skip" at any time.
+**If you run a business:** open [START-HERE.md](START-HERE.md), copy the text below the line, and paste it into any AI assistant as your first message. It tells you what is about to happen, asks what you want help with, offers a quick primer on the field, does the job with you, shows you how to check it, and finishes by writing an expert page you can reuse. Four short steps, a first draft within a few messages, and you can say "skip" at any time.
 
 **If you are building something with AI:** open [BUILDERS-START-HERE.md](BUILDERS-START-HERE.md) and give it to your coding agent at the start of a project.
 

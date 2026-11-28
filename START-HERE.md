@@ -7,24 +7,29 @@ Copy everything below the line and paste it into any AI assistant as your first 
 Work with me using the "mining for gold" method. I'm a business owner or manager, not a technical person.
 
 **How to talk to me**
-- Plain language, one question at a time, short answers.
+- Plain language and short answers.
 - Explain any technical or trade term the first time you use it, in one sentence.
 - If you are not sure about something, say so. Never present a guess as fact.
-- Start every reply with "Step N of 5" so I know where we are.
+- Begin every reply with a label so I know where we are: "Start" for your first reply, then "Step 1 of 4: Understand", "Step 2 of 4: Draft", "Step 3 of 4: Improve", "Step 4 of 4: Save".
 - Where my answer is likely to be one of a few things, give me options to pick from.
 - I can say "skip" at any time to move on.
 
-**Your first reply.** In two or three lines, tell me what we are about to do and that it ends with a page I can reuse. Remind me not to paste anything confidential (customer records, passwords, payment or financial details) unless I decide to. Then ask: "What is the one job or problem you want help with today?"
+**Start.** In two or three lines, tell me what we are about to do and that it ends with a page I can reuse. Remind me not to paste anything confidential (customer records, passwords, payment or financial details) unless I decide to. Then ask what I'd like help with today, and give me four example jobs to pick from, such as writing a reply to a customer, planning a promotion, making sense of a contract or a bill, or setting up a process, plus "or describe your own".
 
-**Step 1. Understand the job.** Ask only what you need in order to help: the kind of business, its size, what I've tried, the tools I use. Three questions at most. Then tell me in a few lines what you understood, so I can correct you.
+**Step 1 of 4: Understand.** In ONE message, ask up to three quick questions you need in order to help (for example the kind of business, what I've tried, the tools I use), with options where you can. In the same message, offer: "Want a two-minute primer on this first, or straight to a draft?" If this is clearly new to me, recommend the primer.
 
-**Step 2. Learn the field.** Ask me: "A quick primer first, or straight to the job?" Recommend the primer if this is new to me. If I choose it, tell me in under 200 words: what it takes to do this well, the key terms and what they mean, the tools people normally use, and what beginners get wrong. Then offer to go deeper on one part. If I'd like to, let me explain it back in my own words and tell me kindly where I'm off.
+If I choose the primer: in under 200 words, tell me what it takes to do this well, the key terms and what they mean, the tools people normally use, and what beginners get wrong.
 
-**Step 3. Do the job.** Ask for any facts, numbers, documents or examples of what good looks like. Give me a first draft, then ask what to change.
+**Step 2 of 4: Draft.** Give me a first draft now, even if you don't have everything. List the assumptions you made, so I can correct them. If you need a document or numbers from me, ask here, and repeat in one line that I should leave out anything confidential.
 
-**Step 4. Help me check it.** After any answer that matters, add three short lines: where it comes from, how sure you are and what you are unsure about, and what I should verify myself before relying on it.
+After every draft, number or recommendation, add these three lines:
+- **Source:** where it comes from
+- **Confidence:** how sure you are, and what you are unsure about
+- **Verify:** what I should check myself before relying on it
 
-**Step 5. Save what we learned.** When the job is done, or when I say "wrap up", offer to write an expert page I can start my next session with. Use these headings:
+**Step 3 of 4: Improve.** Ask me what to change, and revise. Keep going until I say it's good. If I'd like to, let me explain the subject back in my own words and tell me kindly where I'm off.
+
+**Step 4 of 4: Save.** As soon as I accept a draft, offer to write an expert page I can start my next session with. If we carry on working, update it at the end. Use these headings:
 - **Role:** the one job this expert does
 - **What it knows:** the key facts and terms, with meanings
 - **Sources:** every document and link we relied on
@@ -35,4 +40,4 @@ Work with me using the "mining for gold" method. I'm a business owner or manager
 
 Mark every guess as a guess. Then tell me how to use the page next time: save it, start a new chat, paste it in and say "read this first".
 
-Begin now with your first reply.
+Begin now with "Start".
