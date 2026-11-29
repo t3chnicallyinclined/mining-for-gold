@@ -202,18 +202,20 @@ The eight pages in [experts/](experts/) are ours to trade: free to take and chan
 
 ## When it breaks
 
-Things break. Telling the agent to "fix it" over and over is the slow way: it guesses, changes something, and now there are two problems. What works better for us is spending one step on finding the cause.
+Things break. We don't keep every tool's commands in our heads. What we have is a method, and it is the same one with an agent. The slow way is telling the agent to "fix it" over and over: it guesses, changes something, and now there are two problems.
 
-- **Ask for the cause before the fix.** "Don't change anything yet. What do you think is wrong, and what is the evidence?"
-- **Give it the exact error.** The whole message, copied, not your description of it.
-- **Ask it to make the problem happen again.** If it can cause it on demand, it can tell when it is gone.
-- **Ask what changed since it last worked.** Every commit is a checkpoint, so the agent can compare today with the last version that was fine.
-- **Keep something known to be good.** A file or a setup you know is right, that the agent can always compare against.
-- **Tell it where to start looking.** The logs, the crash report, the last release. A short list of places beats a search of everything.
-- **When the same fix has failed more than once, stop.** Have it write down what was tried and ruled out, and start a fresh session from that note.
-- **Ask to see it proven.** The same step that failed, run again, passing.
+1. **What changed, and when.** Most breaks follow a change: a release, a renewed certificate, an edited setting. Ask this first. The commit history can answer it.
+2. **Evidence.** The logs, the exact error and the time it happened. Copied, not described.
+3. **How it's supposed to work.** Send the agent to the tool's own docs, not its memory. Have it check your notes and the history too: if you've had the issue before, you should already know the fix.
+4. **An assumption.** The evidence next to the docs points at a cause. Call it an assumption until it's confirmed.
+5. **Confirm it before anything changes.** One test that changes one thing, so the result means something. If there is a fix that is cheap and easy to undo, try that one first.
+6. **Close the loop.** Have the cause and the fix written down, along with what was ruled out, so next time it is a known fix.
 
-> Stop. Don't change anything yet. Make the problem happen again and show me the exact error. Tell me what changed since it last worked, what you think the cause is, and what evidence you have. Mark each claim proven, assumed or unknown. Then propose one fix, and how we'll know it worked.
+> Stop. Don't change anything yet. First: what changed since this last worked, and when? Show me the exact error and the logs from that time. Check the official docs for how this is supposed to work, and our notes and history for whether we've seen it before. Then give me your assumption about the cause, marked proven, assumed or unknown, and one test that changes only one thing to confirm it. Give me two other ways we could solve it as well.
+
+**Working it out with the agent.** Treat it like a team whiteboard session with a colleague. Your ideas go on the board, you ask it for more ("what other ways can we solve this?"), then you compare them, weigh the pros and cons, and make the call yourself.
+
+Two things make an agent better at finding a problem: a known good file or setup that it can always compare against, and a short list of places where it can start looking, which comes from understanding how the thing flows from one part to the next.
 
 **Keeping it tidy.** An agent will happily write the same thing twice, or leave behind code nothing uses. That pile is called technical debt, and it makes every later change slower. Every so often, ask for a clean-up list before it grows:
 
