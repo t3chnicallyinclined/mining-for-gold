@@ -148,7 +148,7 @@ Do not build your own login. Passwords are the easiest thing to get wrong and th
 | token | A signed pass the login service hands your app. It expires |
 | redirect address | Where the user is sent back after signing in. Must match exactly |
 
-Parts: [Keycloak](https://www.keycloak.org). Give your agent the [login expert](experts/login-expert.md) first.
+Parts: [Keycloak](https://www.keycloak.org) is the well-known choice. [Rauthy](https://github.com/sebadob/rauthy) is a lighter login server, written in Rust, with its own built-in database; it is much less known and run mostly by one maintainer, so have your agent read its docs first. Give your agent the [login expert](experts/login-expert.md) first.
 
 ### Monitoring
 
