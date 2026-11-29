@@ -14,7 +14,7 @@ It is a reference, not a read. Skim it, then tell your assistant: "Teach me the 
 
 **Ready-made expert pages** (paste one into your coding agent before it starts that layer):
 - Your workshop: [Workshop expert](experts/workshop-expert.md): git, checks on every push, secrets, and how to run your agent
-- Your app and its data: [App and data expert](experts/app-and-data-expert.md): a small Rust service and its database, built so AI-written code stays correct
+- Your app and its data: [App and data expert](experts/app-and-data-expert.md): a small Rust service and its data, built so AI-written code stays correct
 - A server: [Server expert](experts/server-expert.md): a server set up and locked down without locking yourself out
 - The front door: [Front door expert](experts/front-door-expert.md): your domain, certificates that renew themselves, and web routing
 - Packaging and releases: [Deploy expert](experts/deploy-expert.md): packaging your app and releasing new versions with a tested way back
@@ -54,7 +54,7 @@ It runs on your own computer. Nobody else can reach it yet.
 
 Commit every time something works. It is your undo button.
 
-Parts: [GitHub Actions](https://github.com/features/actions) runs your checks. [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) flags risky dependencies. [gitleaks](https://github.com/gitleaks/gitleaks) scans your history for leaked keys.
+Parts: [GitHub Actions](https://github.com/features/actions) runs your checks. [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) flags risky dependencies. A pre-commit check stops a commit that contains a key or a private word; we use our own. [gitleaks](https://github.com/gitleaks/gitleaks) is a well-known scanner for leaked keys that we have not run across our own projects yet. Plug: [GitHub's MCP server](https://github.com/github/github-mcp-server) lets your agent work with your repositories and checks; give it a narrowly scoped token.
 
 Before you install any part on this page, have your agent verify its repository. The wording is in [BUILDERS-START-HERE.md](BUILDERS-START-HERE.md).
 
@@ -73,7 +73,7 @@ This is the part that is yours. Everything else exists to keep it standing.
 | untrusted input | Anything a stranger can send you. Assume it is hostile |
 | secret | A key or password. Never in code, never pasted into a chat |
 
-Parts: [Rust](https://www.rust-lang.org) with [axum](https://github.com/tokio-rs/axum) for the program. [SQLite](https://sqlite.org) is a database in one file and is enough to begin; [SurrealDB](https://surrealdb.com) when you outgrow it. [lettre](https://github.com/lettre/lettre) sends email, and [Stalwart](https://stalw.art) is a mail server you can run yourself.
+Parts: [Rust](https://www.rust-lang.org) with [axum](https://github.com/tokio-rs/axum) for the program. The smallest apps need no database at all: one data file the program rewrites safely. [SurrealDB](https://surrealdb.com) is the database we use once there is real data. [SQLite](https://sqlite.org) is a well-known database in one file; we use it for small side stores. [lettre](https://github.com/lettre/lettre) sends email, and [Stalwart](https://stalw.art) is a mail server you can run yourself.
 
 #### Why we build in Rust
 
@@ -112,7 +112,7 @@ Parts: Linux. For a test machine at home, [Proxmox](https://www.proxmox.com) tur
 | CDN | A network that sits in front of your server and speeds it up |
 | rate limit | A cap on how often one caller can ask |
 
-Parts: [cert-manager](https://cert-manager.io) with [Let's Encrypt](https://letsencrypt.org) gives you free certificates that renew themselves.
+Parts: [cert-manager](https://cert-manager.io) with [Let's Encrypt](https://letsencrypt.org) gives you free certificates that renew themselves. [Cloudflare](https://www.cloudflare.com) is the CDN we put in front of most sites. Plug: [Cloudflare's MCP server](https://github.com/cloudflare/mcp) lets your agent manage DNS records there; the token's scope is its only limit.
 
 ### Packaging and releases
 
@@ -127,7 +127,7 @@ Parts: [cert-manager](https://cert-manager.io) with [Let's Encrypt](https://lets
 | health check | An address that answers "I'm alive" |
 | Kubernetes, pod | A system that keeps containers running / one running unit in it |
 
-Parts: [Docker](https://www.docker.com) packs the program. [MicroK8s](https://microk8s.io) keeps it running on a single server. One server is plenty to start.
+Parts: [Docker](https://www.docker.com) packs the program. [MicroK8s](https://microk8s.io) keeps it running on a single server. One server is plenty to start. Plug: the [Kubernetes MCP server](https://github.com/containers/kubernetes-mcp-server) lets your agent see what is running; start it in read-only mode.
 
 ## Stage 3. Run it for real
 
@@ -163,7 +163,7 @@ Without this layer, your customers are your monitoring.
 | crash report | What broke, for which user, and where in the code |
 | retention | How long you keep it before it is deleted |
 
-Parts: [Prometheus](https://prometheus.io) collects the numbers and raises alerts. [Grafana](https://grafana.com) draws dashboards, and its Loki keeps logs. (The ELK stack, Elasticsearch with Logstash and Kibana, is the older and heavier way to do logs. You will meet it in bigger companies.) [Bugsink](https://www.bugsink.com) collects crash reports. Give your agent the [monitoring expert](experts/monitoring-expert.md) first.
+Parts: [Prometheus](https://prometheus.io) collects the numbers and raises alerts. [Grafana](https://grafana.com) draws dashboards, and its Loki keeps logs. (The ELK stack, Elasticsearch with Logstash and Kibana, is the older and heavier way to do logs. You will meet it in bigger companies.) [Bugsink](https://www.bugsink.com) collects crash reports. Plug: [Grafana's MCP server](https://github.com/grafana/mcp-grafana) lets your agent query your numbers and logs; give it a read-only token. Give your agent the [monitoring expert](experts/monitoring-expert.md) first.
 
 ### Backups
 
@@ -193,6 +193,10 @@ What we've learned using them:
 - **Treat an MCP server like any program.** It runs with your access. Check who made it and give it only what the job needs.
 - **Keep the list short.** Every connected tool takes up room in what the agent can keep in mind. Connect what the job needs and switch off the rest.
 - **Use more than one expert.** One per layer, each with its own page, tends to work better than one agent that is supposed to know everything.
+
+Once a plug is connected, a request looks like this:
+
+> Use the Grafana tool to show me the error rate and the slowest pages for the last hour. Read only: don't change any dashboards or alert rules.
 
 Two more prompts:
 
