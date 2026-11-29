@@ -136,7 +136,8 @@ Parts: [cert-manager](https://cert-manager.io) with [Let's Encrypt](https://lets
 
 **Learned the hard way:**
 
-- Write down every DNS record before changing one, and leave the mail records alone while working on the website.
+- Put the domain's DNS and email on Cloudflare. It is easy to configure, and its official MCP server lets an agent set up the records for you. Give the agent a token for that one domain only.
+- Before an agent changes DNS, have it list the records that exist, so nothing that already works (email above all) gets removed by accident.
 - Keep port 80 open, because certificate renewals use it.
 
 ### Packaging and releases
