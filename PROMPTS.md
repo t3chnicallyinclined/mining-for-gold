@@ -23,6 +23,9 @@ Use these on any field you want to learn.
 - "Give me three versions."
 - "That missed because ... Try again."
 
+## Mixing fields
+- "Here is my problem. How would someone from a completely different field solve it? Give me three ideas borrowed from fields that have nothing to do with mine, and say what each one would take to try."
+
 ## Checking an answer
 - "Where does that come from? Give me the source."
 - "How sure are you, and what are you unsure about?"

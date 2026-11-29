@@ -11,6 +11,11 @@ It sounds like an expert because it was trained on what experts wrote. It can st
 - **Give it the background.** Who you are, what you want, the facts it needs, what good looks like, what to avoid.
 - **Treat the first answer as a draft.** Say what is wrong with it.
 
+## Your job: orchestrate, and be creative
+Once you can mine any field, your job changes. You are an orchestrator of information. The AI brings what each field already knows. You decide what goes together.
+
+So be creative. Merge ideas from different fields. You can be crazy with it: you can mix and match information at light speed, and learn from what comes back. That is what vibe coding is: being creative, stitching things together no one would have thought of. And now it is all possible.
+
 ## What never to paste into a public AI tool
 - Customer, client or patient records with names attached
 - Card numbers, bank details, passwords, ID numbers
