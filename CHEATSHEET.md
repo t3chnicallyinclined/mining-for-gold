@@ -202,7 +202,7 @@ The eight pages in [experts/](experts/) are ours to trade: free to take and chan
 
 ## When it breaks
 
-Things break. We don't keep every tool's commands in our heads. What we have is a method, and it is the same one with an agent. The slow way is telling the agent to "fix it" over and over: it guesses, changes something, and now there are two problems.
+Things break. We've worked across a lot of tools, so we're not going to pretend we have every command memorized. What we have is a method, and it is the same one with an agent. The slow way is telling the agent to "fix it" over and over: it guesses, changes something, and now there are two problems.
 
 1. **What changed, and when.** Most breaks follow a change: a release, a renewed certificate, an edited setting. Ask this first. The commit history can answer it.
 2. **Evidence.** The logs, the exact error and the time it happened. Copied, not described.
