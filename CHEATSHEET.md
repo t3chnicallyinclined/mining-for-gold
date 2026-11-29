@@ -58,6 +58,14 @@ Parts: [GitHub Actions](https://github.com/features/actions) runs your checks. [
 
 Before you install any part on this page, have your agent verify its repository. The wording is in [BUILDERS-START-HERE.md](BUILDERS-START-HERE.md).
 
+**Learned the hard way:**
+
+- Before starting on anything, ask whether someone has already written an expert or a tool for it.
+- Commit every time something works. It is the only undo button.
+- "It compiles" is not "it works". Ask what was run and what was not.
+- The agent forgets everything between sessions. If it is not written to a file, it is gone.
+- Treat a secret that was committed once as leaked, and replace it. Deleting it later does not take it out of the history.
+
 ### Your app and its data
 
 This is the part that is yours. Everything else exists to keep it standing.
@@ -85,6 +93,12 @@ We are not Rust purists. We use it because it suits code an AI writes.
 
 The cost is slower builds and a harder language. With an agent doing the typing, that trade got much better. For a quick script or a web front end, use what fits.
 
+**Learned the hard way:**
+
+- Start with the smallest slice that works end to end, then add to it.
+- Treat everything a stranger can send as hostile: limit it and check it.
+- Give every fact one home, so the copies can be rebuilt from it.
+
 ## Stage 2. Put it online
 
 Strangers can reach it by name.
@@ -102,6 +116,12 @@ A computer that is always on. Rent one from a cloud company, or use a small box 
 
 Parts: Linux. For a test machine at home, [Proxmox](https://www.proxmox.com) turns one cheap box into many small computers.
 
+**Learned the hard way:**
+
+- Before changing anything about logging in, make sure the provider's rescue console works. It can be the only way back in.
+- Use keys, not passwords, and do not log in as the all-powerful account.
+- Check your open doors from outside the server. Containers can open ones the firewall never shows.
+
 ### The front door
 
 | Word | Plain meaning |
@@ -113,6 +133,11 @@ Parts: Linux. For a test machine at home, [Proxmox](https://www.proxmox.com) tur
 | rate limit | A cap on how often one caller can ask |
 
 Parts: [cert-manager](https://cert-manager.io) with [Let's Encrypt](https://letsencrypt.org) gives you free certificates that renew themselves. [Cloudflare](https://www.cloudflare.com) is the CDN we put in front of most sites. Plug: [Cloudflare's MCP server](https://github.com/cloudflare/mcp) lets your agent manage DNS records there; the token's scope is its only limit.
+
+**Learned the hard way:**
+
+- Write down every DNS record before changing one, and leave the mail records alone while working on the website.
+- Keep port 80 open, because certificate renewals use it.
 
 ### Packaging and releases
 
@@ -128,6 +153,12 @@ Parts: [cert-manager](https://cert-manager.io) with [Let's Encrypt](https://lets
 | Kubernetes, pod | A system that keeps containers running / one running unit in it |
 
 Parts: [Docker](https://www.docker.com) packs the program. [MicroK8s](https://microk8s.io) keeps it running on a single server. One server is plenty to start. Plug: the [Kubernetes MCP server](https://github.com/containers/kubernetes-mcp-server) lets your agent see what is running; start it in read-only mode.
+
+**Learned the hard way:**
+
+- Never reuse a version label. The server will keep running the copy it already has.
+- "It rolled out" is not "it works". Check the real address after every release.
+- Practise going back to the previous version once, before the day it is needed.
 
 ## Stage 3. Run it for real
 
@@ -150,6 +181,12 @@ Do not build your own login. Passwords are the easiest thing to get wrong and th
 
 Parts: [Keycloak](https://www.keycloak.org) is the well-known choice. [Rauthy](https://github.com/sebadob/rauthy) is a lighter login server, written in Rust, with its own built-in database; it is much less known and run mostly by one maintainer, so have your agent read its docs first. Give your agent the [login expert](experts/login-expert.md) first.
 
+**Learned the hard way:**
+
+- Redirect addresses have to match exactly. No wildcards.
+- Email has to work before email verification can.
+- A social login left in test mode only lets in the testers you listed.
+
 ### Monitoring
 
 Without this layer, your customers are your monitoring.
@@ -165,6 +202,12 @@ Without this layer, your customers are your monitoring.
 
 Parts: [Prometheus](https://prometheus.io) collects the numbers and raises alerts. [Grafana](https://grafana.com) draws dashboards, and its Loki keeps logs. (The ELK stack, Elasticsearch with Logstash and Kibana, is the older and heavier way to do logs. You will meet it in bigger companies.) [Bugsink](https://www.bugsink.com) collects crash reports. Plug: [Grafana's MCP server](https://github.com/grafana/mcp-grafana) lets your agent query your numbers and logs; give it a read-only token. Give your agent the [monitoring expert](experts/monitoring-expert.md) first.
 
+**Learned the hard way:**
+
+- Start with one check from outside that messages you when the site is down.
+- Test every alert by making it fire. An alert nobody receives is easy to end up with.
+- Set how long things are kept before turning anything on, so the disk does not fill.
+
 ### Backups
 
 | Word | Plain meaning |
@@ -175,6 +218,13 @@ Parts: [Prometheus](https://prometheus.io) collects the numbers and raises alert
 | rotation | Replacing a key, on a schedule or after a leak |
 
 Parts: [rclone](https://rclone.org) copies to object storage on a schedule.
+
+**Learned the hard way:**
+
+- It is not a backup until it has been restored.
+- Keep it off the server the data lives on.
+- Keep the encryption password in two places that are not the server.
+- Watch for the job that quietly stopped: alert on the age of the newest copy.
 
 ## Trade gold: don't start from zero
 
