@@ -8,6 +8,8 @@ For people building something real with an AI coding agent who are not programme
 
 A project goes through three stages: you build it on your own computer, you put it online, and then you run it for real. Each stage adds a few layers. You add a layer when you need it, not before.
 
+The parts named here are a beginner stack. It is simple to work with, and enough to get most applications off the ground. The parts are open source and well known, with years of public docs and examples, so an agent has seen a lot of them and tends to do better work with them than with something new or obscure.
+
 It is a reference, not a read. Skim it, then tell your assistant: "Teach me the words on this page I don't know, five at a time, with an example from my project."
 
 **Ready-made expert pages** (paste one into your coding agent before it starts that layer):
